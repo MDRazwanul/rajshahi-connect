@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Noto_Sans_Bengali } from 'next/font/google';
 import './globals.css';
 
@@ -11,7 +12,7 @@ export const metadata = {
   description: 'একজন অচেনা মানুষের সাথে কথা বলুন',
 };
 
-export default function RootLayout({ children }) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="bn">
       <body className={bengali.className}>{children}</body>

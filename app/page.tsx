@@ -72,15 +72,14 @@ export default function Home() {
         deviceId, status: 'waiting', createdAt: serverTimestamp()
       });
       setRoomId(newRoom.id);
-      onSnapshot(doc(db, 'rooms', newRoom.id), (s) => {
-        if (s.data()?.status === 'active') {
-          setPartnerId(s.data().partnerDeviceId);
+            onSnapshot(doc(db, 'rooms', newRoom.id), (s) => {
+        const d = s.data();
+        if (d?.status === 'active') {
+          setPartnerId(d.partnerDeviceId);
           setStatus('chatting');
           listenToMessages(s.id);
         }
       });
-    }
-  };
 
   const sendMessage = async () => {
     if (!input.trim() || !roomId) return;
